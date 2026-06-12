@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { StatusBadge } from "@/components/StatusBadge";
+import { assetPath } from "@/lib/assets";
 import type { Game } from "@/lib/games";
 
 export function GameShowcase({
@@ -20,7 +21,7 @@ export function GameShowcase({
         }`}
       >
         <Image
-          src={game.image}
+          src={assetPath(game.image)}
           alt={`${game.title} key art`}
           width={1200}
           height={675}

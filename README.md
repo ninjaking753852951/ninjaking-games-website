@@ -53,3 +53,15 @@ The business contact form uses **Netlify Forms**:
 - Submissions appear under **Forms** in the Netlify dashboard — enable email notifications there to get inquiries forwarded.
 
 > Note: form submissions only work on the live Netlify deploy. Locally, the form shows an error state with a direct-email fallback.
+
+## Prototype sharing via GitHub Pages
+
+The `github-pages-ver` branch deploys a static export to GitHub Pages through `.github/workflows/github-pages.yml`. To use it:
+
+1. Push the branch to GitHub.
+2. In the repo settings, set **Pages → Source** to **GitHub Actions**.
+3. Every push to `github-pages-ver` redeploys; the site is served at `https://<user>.github.io/<repo-name>/`.
+
+The workflow sets `GITHUB_PAGES=true` (enables `output: "export"`) and `NEXT_PUBLIC_BASE_PATH` (the repo-name URL prefix). Asset URLs go through `src/lib/assets.ts` so they respect the prefix — use `assetPath()` for anything referenced from `public/`.
+
+> The contact form does not work on GitHub Pages (no Netlify backend) — it shows the direct-email fallback instead. Netlify production deploys are unaffected by any of this config.
